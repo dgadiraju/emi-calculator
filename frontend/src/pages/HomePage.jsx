@@ -11,15 +11,20 @@ const HomePage = () => {
   const [loading, setLoading] = useState(false);
   const [emiResult, setEmiResult] = useState(null);
   const [schedule, setSchedule] = useState(null);
+  const [calculationMethod, setCalculationMethod] = useState('reducing');
 
   const handleCalculate = async (formData) => {
     setLoading(true);
     try {
+      // Store calculation method
+      setCalculationMethod(formData.calculationMethod);
+      
       // Get EMI calculation
       const emiData = await calculateEMI(
         formData.principal,
         formData.annualRate,
-        formData.tenureMonths
+        formData.tenureMonths,
+        formData.calculationMethod
       );
       setEmiResult(emiData);
 
@@ -27,7 +32,8 @@ const HomePage = () => {
       const scheduleData = await getAmortizationSchedule(
         formData.principal,
         formData.annualRate,
-        formData.tenureMonths
+        formData.tenureMonths,
+        formData.calculationMethod
       );
       setSchedule(scheduleData.schedule);
 
@@ -58,7 +64,7 @@ const HomePage = () => {
           {loading ? (
             <LoadingSpinner />
           ) : emiResult ? (
-            <EMIResultCard result={emiResult} />
+            <EMIResultCard result={emiResult} calculationMethod={calculationMethod} />
           ) : (
             <div className="bg-white rounded-lg shadow-md p-8 text-center text-gray-500">
               <p>Enter loan details and click "Calculate EMI" to see results</p>

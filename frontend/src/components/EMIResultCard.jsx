@@ -1,12 +1,21 @@
 import React from 'react';
 import { formatCurrency } from '../utils/formatters';
 
-const EMIResultCard = ({ result }) => {
+const EMIResultCard = ({ result, calculationMethod = 'reducing' }) => {
   if (!result) return null;
 
   return (
     <div className="bg-white rounded-lg shadow-md p-6">
-      <h2 className="text-2xl font-bold text-gray-800 mb-6">EMI Breakdown</h2>
+      <div className="flex justify-between items-center mb-6">
+        <h2 className="text-2xl font-bold text-gray-800">EMI Breakdown</h2>
+        <span className={`px-3 py-1 rounded-full text-xs font-semibold ${
+          calculationMethod === 'flat' 
+            ? 'bg-orange-100 text-orange-800' 
+            : 'bg-blue-100 text-blue-800'
+        }`}>
+          {calculationMethod === 'flat' ? 'Flat Rate' : 'Reducing Balance'}
+        </span>
+      </div>
       
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="bg-blue-50 rounded-lg p-4">

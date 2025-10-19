@@ -7,6 +7,7 @@ class EMIRequest(BaseModel):
     principal: float = Field(..., gt=0, description="Principal loan amount")
     annual_rate: float = Field(..., gt=0, le=100, description="Annual interest rate in percentage")
     tenure_months: int = Field(..., gt=0, description="Loan tenure in months")
+    calculation_method: str = Field(default="reducing", description="reducing or flat")
 
 
 class EMIResponse(BaseModel):
@@ -23,6 +24,7 @@ class AmortizationRequest(BaseModel):
     annual_rate: float = Field(..., gt=0, le=100)
     tenure_months: int = Field(..., gt=0)
     start_date: Optional[str] = None
+    calculation_method: str = Field(default="reducing", description="reducing or flat")
 
 
 class PaymentDetail(BaseModel):
@@ -48,6 +50,7 @@ class PrepaymentRequest(BaseModel):
     prepayment_amount: float = Field(..., ge=0)
     prepayment_frequency: str = Field(..., description="yearly, monthly, or one-time")
     prepayment_start_month: int = Field(..., gt=0)
+    calculation_method: str = Field(default="reducing", description="reducing or flat")
 
 
 class PrepaymentComparison(BaseModel):
@@ -63,6 +66,7 @@ class LoanScenario(BaseModel):
     principal: float = Field(..., gt=0)
     annual_rate: float = Field(..., gt=0, le=100)
     tenure_months: int = Field(..., gt=0)
+    calculation_method: str = Field(default="reducing", description="reducing or flat")
 
 
 class LoanComparisonRequest(BaseModel):

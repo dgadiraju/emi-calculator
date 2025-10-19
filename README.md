@@ -5,6 +5,7 @@ A full-stack web application for calculating Equated Monthly Installments (EMI) 
 ## Features
 
 - **Basic EMI Calculator**: Calculate monthly EMI with detailed breakdown
+- **Dual Calculation Methods**: Support for both Reducing Balance and Flat Rate interest calculations
 - **Amortization Schedule**: View month-by-month payment details
 - **Visual Charts**: Interactive charts showing payment distribution
 - **Prepayment Calculator**: Analyze impact of prepayments on your loan
@@ -192,19 +193,26 @@ The frontend will be available at `http://localhost:5173`
    - **Loan Amount**: The total amount you want to borrow (e.g., ₹10,00,000)
    - **Annual Interest Rate**: The yearly interest rate in percentage (e.g., 8.5%)
    - **Loan Tenure**: Duration of the loan in months (e.g., 240 for 20 years)
+   - **Calculation Method**: Choose between:
+     - **Reducing Balance**: Interest calculated on remaining balance (recommended for most loans)
+     - **Flat Rate**: Interest calculated on original amount (results in higher interest)
 4. Click "Calculate EMI" to see:
    - Monthly EMI amount
    - Total interest payable
    - Total payment amount
+   - Calculation method badge
    - Detailed amortization schedule
    - Interactive charts showing payment breakdown
 5. Export the amortization schedule to CSV for record-keeping
+
+**Note**: For the same loan amount, rate, and tenure, Flat Rate will result in approximately double the interest compared to Reducing Balance. This is because flat rate interest is calculated on the full principal amount throughout the loan period, while reducing balance interest decreases as you pay down the principal.
 
 ### Prepayment Calculator
 
 1. Navigate to the "Prepayment" page from the top menu
 2. Enter your loan details and prepayment information:
    - Basic loan parameters (amount, rate, tenure)
+   - **Calculation Method**: Choose Reducing Balance or Flat Rate
    - **Prepayment Amount**: How much extra you want to pay
    - **Prepayment Frequency**: Choose monthly, yearly, or one-time
    - **Start Month**: When to begin prepayments
@@ -223,6 +231,7 @@ The frontend will be available at `http://localhost:5173`
    - Principal amount
    - Interest rate
    - Tenure
+   - Calculation method (can mix Reducing Balance and Flat Rate)
 4. Click "Compare Loans" to see:
    - Best option by monthly EMI
    - Best option by total payment
@@ -234,9 +243,12 @@ The frontend will be available at `http://localhost:5173`
 
 ### Calculation Features
 - **Accurate EMI Calculation**: Uses the standard EMI formula for precise calculations
+- **Two Calculation Methods**:
+  - **Reducing Balance** (Most Common): Interest is calculated on the outstanding principal balance each month. As you pay down the loan, the interest decreases. This is the standard method used by most banks for home loans, car loans, and personal loans.
+  - **Flat Rate**: Interest is calculated on the original principal amount for all months. The interest remains the same throughout the loan tenure, resulting in higher total interest paid. This method is sometimes used for consumer loans and durables financing.
 - **Amortization Schedule**: Month-by-month breakdown of principal and interest
-- **Prepayment Scenarios**: Analyze the impact of extra payments on loan tenure and interest
-- **Multi-Loan Comparison**: Compare up to 5 different loan scenarios simultaneously
+- **Prepayment Scenarios**: Analyze the impact of extra payments on loan tenure and interest (works with both calculation methods)
+- **Multi-Loan Comparison**: Compare up to 5 different loan scenarios simultaneously with different calculation methods
 
 ### User Experience
 - **Responsive Design**: Works seamlessly on desktop, tablet, and mobile devices
@@ -309,7 +321,7 @@ npm install --legacy-peer-deps
 - [ ] Save and load loan scenarios
 - [ ] User authentication and history
 - [ ] Email reports
-- [ ] More loan types (reducing balance, flat rate)
+- [x] **More loan types (reducing balance, flat rate)** - ✅ COMPLETED
 - [ ] Tax benefits calculator
 - [ ] Mobile app version
 - [ ] Multi-currency support

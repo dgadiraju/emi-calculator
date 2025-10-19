@@ -5,6 +5,7 @@ const EMICalculatorForm = ({ onCalculate, loading }) => {
     principal: '1000000',
     annualRate: '8.5',
     tenureMonths: '240',
+    calculationMethod: 'reducing',
   });
 
   const [errors, setErrors] = useState({});
@@ -36,6 +37,7 @@ const EMICalculatorForm = ({ onCalculate, loading }) => {
         principal: parseFloat(formData.principal),
         annualRate: parseFloat(formData.annualRate),
         tenureMonths: parseInt(formData.tenureMonths),
+        calculationMethod: formData.calculationMethod,
       });
     }
   };
@@ -123,6 +125,41 @@ const EMICalculatorForm = ({ onCalculate, loading }) => {
                 {tenureRemainingMonths > 0 && `${tenureRemainingMonths} ${tenureRemainingMonths === 1 ? 'month' : 'months'}`}
               </p>
             )}
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-2">
+              Calculation Method
+            </label>
+            <div className="flex gap-6">
+              <label className="flex items-center cursor-pointer">
+                <input
+                  type="radio"
+                  name="calculationMethod"
+                  value="reducing"
+                  checked={formData.calculationMethod === 'reducing'}
+                  onChange={handleChange}
+                  className="w-4 h-4 text-blue-600 focus:ring-blue-500"
+                />
+                <span className="ml-2 text-sm text-gray-700">Reducing Balance</span>
+              </label>
+              <label className="flex items-center cursor-pointer">
+                <input
+                  type="radio"
+                  name="calculationMethod"
+                  value="flat"
+                  checked={formData.calculationMethod === 'flat'}
+                  onChange={handleChange}
+                  className="w-4 h-4 text-blue-600 focus:ring-blue-500"
+                />
+                <span className="ml-2 text-sm text-gray-700">Flat Rate</span>
+              </label>
+            </div>
+            <p className="mt-1 text-xs text-gray-500">
+              {formData.calculationMethod === 'reducing' 
+                ? 'Interest calculated on outstanding balance (most common)'
+                : 'Interest calculated on original principal (higher total interest)'}
+            </p>
           </div>
 
           <button

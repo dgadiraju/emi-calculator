@@ -10,8 +10,8 @@ import {
 const ComparisonPage = () => {
   const [loading, setLoading] = useState(false);
   const [scenarios, setScenarios] = useState([
-    { name: 'Loan 1', principal: '1000000', annualRate: '8.5', tenureMonths: '240' },
-    { name: 'Loan 2', principal: '1000000', annualRate: '9.0', tenureMonths: '180' },
+    { name: 'Loan 1', principal: '1000000', annualRate: '8.5', tenureMonths: '240', calculationMethod: 'reducing' },
+    { name: 'Loan 2', principal: '1000000', annualRate: '9.0', tenureMonths: '180', calculationMethod: 'reducing' },
   ]);
   const [result, setResult] = useState(null);
 
@@ -26,7 +26,8 @@ const ComparisonPage = () => {
         name: `Loan ${scenarios.length + 1}`,
         principal: '1000000',
         annualRate: '8.5',
-        tenureMonths: '240'
+        tenureMonths: '240',
+        calculationMethod: 'reducing'
       }
     ]);
   };
@@ -168,6 +169,36 @@ const ComparisonPage = () => {
                       className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                       required
                     />
+                  </div>
+                </div>
+
+                <div className="mt-4">
+                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                    Calculation Method
+                  </label>
+                  <div className="flex gap-6">
+                    <label className="flex items-center cursor-pointer">
+                      <input
+                        type="radio"
+                        name={`calculationMethod-${index}`}
+                        value="reducing"
+                        checked={scenario.calculationMethod === 'reducing'}
+                        onChange={(e) => handleScenarioChange(index, 'calculationMethod', e.target.value)}
+                        className="w-4 h-4 text-blue-600 focus:ring-blue-500"
+                      />
+                      <span className="ml-2 text-sm text-gray-700">Reducing Balance</span>
+                    </label>
+                    <label className="flex items-center cursor-pointer">
+                      <input
+                        type="radio"
+                        name={`calculationMethod-${index}`}
+                        value="flat"
+                        checked={scenario.calculationMethod === 'flat'}
+                        onChange={(e) => handleScenarioChange(index, 'calculationMethod', e.target.value)}
+                        className="w-4 h-4 text-blue-600 focus:ring-blue-500"
+                      />
+                      <span className="ml-2 text-sm text-gray-700">Flat Rate</span>
+                    </label>
                   </div>
                 </div>
               </div>

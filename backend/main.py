@@ -44,7 +44,7 @@ def calculate_emi_endpoint(request: EMIRequest):
     Calculate monthly EMI for a loan
     """
     try:
-        emi = calculate_emi(request.principal, request.annual_rate, request.tenure_months)
+        emi = calculate_emi(request.principal, request.annual_rate, request.tenure_months, request.calculation_method)
         total_payment = emi * request.tenure_months
         total_interest = total_payment - request.principal
         
@@ -70,10 +70,11 @@ def amortization_schedule_endpoint(request: AmortizationRequest):
             request.principal,
             request.annual_rate,
             request.tenure_months,
-            request.start_date
+            request.start_date,
+            request.calculation_method
         )
         
-        emi = calculate_emi(request.principal, request.annual_rate, request.tenure_months)
+        emi = calculate_emi(request.principal, request.annual_rate, request.tenure_months, request.calculation_method)
         total_payment = sum(payment["payment"] for payment in schedule)
         total_interest = total_payment - request.principal
         
@@ -97,10 +98,12 @@ def calculate_with_prepayment_endpoint(request: PrepaymentRequest):
         schedule_without = generate_amortization_schedule(
             request.principal,
             request.annual_rate,
-            request.tenure_months
+            request.tenure_months,
+            None,
+            request.calculation_method
         )
         
-        emi_without = calculate_emi(request.principal, request.annual_rate, request.tenure_months)
+        emi_without = calculate_emi(request.principal, request.annual_rate, request.tenure_months, request.calculation_method)
         total_payment_without = sum(p["payment"] for p in schedule_without)
         total_interest_without = total_payment_without - request.principal
         
@@ -111,7 +114,8 @@ def calculate_with_prepayment_endpoint(request: PrepaymentRequest):
             request.tenure_months,
             request.prepayment_amount,
             request.prepayment_frequency,
-            request.prepayment_start_month
+            request.prepayment_start_month,
+            request.calculation_method
         )
         
         total_payment_with = sum(p["payment"] for p in schedule_with)

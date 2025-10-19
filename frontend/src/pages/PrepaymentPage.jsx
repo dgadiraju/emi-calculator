@@ -19,6 +19,7 @@ const PrepaymentPage = () => {
     prepaymentAmount: '50000',
     prepaymentFrequency: 'yearly',
     prepaymentStartMonth: '12',
+    calculationMethod: 'reducing',
   });
   const [result, setResult] = useState(null);
 
@@ -38,7 +39,8 @@ const PrepaymentPage = () => {
         parseInt(formData.tenureMonths),
         parseFloat(formData.prepaymentAmount),
         formData.prepaymentFrequency,
-        parseInt(formData.prepaymentStartMonth)
+        parseInt(formData.prepaymentStartMonth),
+        formData.calculationMethod
       );
       setResult(data);
       toast.success('Prepayment analysis completed!');
@@ -164,6 +166,41 @@ const PrepaymentPage = () => {
                 required
               />
             </div>
+          </div>
+
+          <div className="mt-6">
+            <label className="block text-sm font-medium text-gray-700 mb-2">
+              Calculation Method
+            </label>
+            <div className="flex gap-6">
+              <label className="flex items-center cursor-pointer">
+                <input
+                  type="radio"
+                  name="calculationMethod"
+                  value="reducing"
+                  checked={formData.calculationMethod === 'reducing'}
+                  onChange={handleChange}
+                  className="w-4 h-4 text-blue-600 focus:ring-blue-500"
+                />
+                <span className="ml-2 text-sm text-gray-700">Reducing Balance</span>
+              </label>
+              <label className="flex items-center cursor-pointer">
+                <input
+                  type="radio"
+                  name="calculationMethod"
+                  value="flat"
+                  checked={formData.calculationMethod === 'flat'}
+                  onChange={handleChange}
+                  className="w-4 h-4 text-blue-600 focus:ring-blue-500"
+                />
+                <span className="ml-2 text-sm text-gray-700">Flat Rate</span>
+              </label>
+            </div>
+            <p className="mt-1 text-xs text-gray-500">
+              {formData.calculationMethod === 'reducing' 
+                ? 'Interest calculated on outstanding balance (most common)'
+                : 'Interest calculated on original principal (higher total interest)'}
+            </p>
           </div>
 
           <button
