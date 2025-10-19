@@ -1,0 +1,36 @@
+#!/bin/bash
+
+# EMI Calculator - Manual Start Script
+# Use this if the automatic start.sh doesn't work
+
+echo "🚀 EMI Calculator - Manual Startup Guide"
+echo "=========================================="
+echo ""
+echo "To start the EMI Calculator, you need to run TWO commands"
+echo "in SEPARATE terminal windows:"
+echo ""
+echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+echo "📌 TERMINAL 1 - Backend API"
+echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+echo ""
+echo "cd $(pwd)/backend"
+echo "./run.sh"
+echo ""
+echo "This will start the backend at: http://localhost:8000"
+echo "API Documentation at: http://localhost:8000/docs"
+echo ""
+echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+echo "📌 TERMINAL 2 - Frontend Application"
+echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+echo ""
+echo "cd $(pwd)/frontend"
+echo "./run.sh"
+echo ""
+echo "This will start the frontend at: http://localhost:5173"
+echo ""
+echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+echo ""
+echo "Once both are running, open your browser to:"
+echo "🌐 http://localhost:5173"
+echo ""
+
